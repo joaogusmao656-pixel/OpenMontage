@@ -5,6 +5,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { formatLocaleTick } from "./format";
 
 interface DataPoint {
   x: number;
@@ -34,6 +35,8 @@ interface LineChartProps {
   yLabel?: string;
   animationStyle?: LineAnimationStyle;
   strokeWidth?: number;
+  /** BCP 47 locale for the numbers ("es": 14.000 and 0,99). Unset keeps the 1.5K style. */
+  numberLocale?: string;
 }
 
 export const LineChart: React.FC<LineChartProps> = ({
@@ -51,6 +54,7 @@ export const LineChart: React.FC<LineChartProps> = ({
   yLabel,
   animationStyle = "draw",
   strokeWidth = 3,
+  numberLocale,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -154,7 +158,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                   fontSize={18}
                   fontWeight={400}
                 >
-                  {formatNumber(line.value)}
+                  {numberLocale ? formatLocaleTick(line.value, numberLocale) : formatNumber(line.value)}
                 </text>
               </g>
             ))}
@@ -178,7 +182,7 @@ export const LineChart: React.FC<LineChartProps> = ({
                   fontSize={18}
                   fontWeight={400}
                 >
-                  {formatNumber(line.value)}
+                  {numberLocale ? formatLocaleTick(line.value, numberLocale, false) : formatNumber(line.value)}
                 </text>
               </g>
             ))}
